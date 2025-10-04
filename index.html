@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Speaker button */
+    #speaker {
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 2;
+    }
+    #speaker img {
+      width: 80px;
+      height: 80px;
+      filter: invert(100%); /* white speaker */
+    }
+
+    /* Hidden gif */
+    #hidden-gif {
+      position: absolute;
+      max-width: 80%;
+      max-height: 80%;
+      display: none; /* fully hidden until click */
+    }
+
+    audio {
+      display: none; /* keep music element hidden */
+    }
+  </style>
+</head>
+<body>
+  <!-- Speaker Button -->
+  <button id="speaker">
+    <img src="https://cdn-icons-png.flaticon.com/512/727/727240.png" alt="Speaker Icon">
+  </button>
+
+  <!-- Hidden GIF/WebP -->
+  <img id="hidden-gif" src="https://i.giphy.com/TpvnqBFOE0tVrnGU1h.webp" alt="ts gif">
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="https://d3ncuqqdst3rsj.cloudfront.net/f7d87m%2Ffile%2F08eb9b42542f874e393305fb3ae32538_e343e4e337ffc0653df397e4004192d6.mp3?response-content-disposition=inline%3Bfilename%3D%2208eb9b42542f874e393305fb3ae32538_e343e4e337ffc0653df397e4004192d6.mp3%22%3B&response-content-type=audio%2Fmpeg&Expires=1759615420&Signature=eZ0CRGauWwp23wUPyJzxG9Yme5NOW3IvgSgWOktZqTl47W1~tflXe1SBF1Yb~mrMKIXjGEsZmJ5u6JVZa~zMI7DKNIznC-E4d8L4BUwgQuLy~IEiw3PDI2ENgSRsGC9GCjqRwjfWNqH3u8VQBviPqBKD5ItKVG6Bt~cvubc0OA1Nq8vp41tbj-sC8~MOnJViPYBryXkiNfu1W3eehfCHXiJvQEfbU5LbYvEjpbwAez3IPNBHU74NGGMMbFUvURauXllMnWZOL7Zddfqq9V85ZKECHnULKJzPuF8Dp0u8MN~Fw76DuCjdNwK7q1wRDJ5iKgG2RIh1VrGsVTVjIx5pZw__&Key-Pair-Id=APKAJT5WQLLEOADKLHBQ" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const speaker = document.getElementById('speaker');
+    const audio = document.getElementById('bg-music');
+    const gif = document.getElementById('hidden-gif');
+
+    let started = false;
+
+    speaker.addEventListener('click', () => {
+      if (!started) {
+        audio.play();
+        gif.style.display = 'block'; // show instantly
+        speaker.style.display = 'none'; // remove speaker
+        started = true;
+      }
+    });
+  </script>
+</body>
+</html>
+
